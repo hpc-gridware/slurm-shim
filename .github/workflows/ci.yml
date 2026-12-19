@@ -19,8 +19,8 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
       - run: make build
@@ -33,7 +33,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Pin BOTH sides. golangci-lint typechecks through its own x/tools, which
       # only reads export data from Go releases it predates: a runner Go newer
       # than the linter fails on every stdlib import ("export data version N is
@@ -41,10 +41,10 @@ jobs:
       # go directive fails the other way. `stable` moves on its own, so pairing
       # it with a pinned linter breaks on each Go release. This pair is the one
       # verified green; bump them together.
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
-          go-version: '1.26'
-      - run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.11.2
+          go-version: '1.27'
+      - run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
       - run: golangci-lint run ./...
 
   # Module hygiene gate (go.mod/go.sum stay tidy). The requirement-traceability
@@ -53,8 +53,8 @@ jobs:
   gates:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
       - run: make tidy-check

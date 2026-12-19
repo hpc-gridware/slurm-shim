@@ -94,7 +94,7 @@ demo-envcheck:
 #   make capture-fixtures             refresh fixtures for the running OCS version
 #   make e2e-matrix                   for each OCS_VERSION: down -v; up; e2e; capture
 E2E     := test/e2e
-E2E_OCS ?= 9.0.10 9.1.4 9.1.5 9.1.6
+E2E_OCS ?= 9.0.10 9.1.4 9.1.5 9.1.6 9.1.7 9.1.8
 .PHONY: e2e capture-fixtures e2e-matrix
 e2e:
 	$(E2E)/run.sh
@@ -170,7 +170,7 @@ checksums:
 # digest, so a moved tag cannot change the SBOM; update both on purpose.
 SBOM_SPEC_VERSION := 1.7
 LICENSES_DIR := releases/3rdparty-licenses
-TRIVY_IMAGE := aquasec/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa
+TRIVY_IMAGE := aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 CYCLONEDX_CLI_IMAGE := cyclonedx/cyclonedx-cli:0.33.1@sha256:252c2e26f468c25fea1e63ecde1bc3198ad6e9dbb57f5ed3236bddcb2281b3a7
 
 .PHONY: licenses-sbom
@@ -197,7 +197,7 @@ licenses-sbom:
 		-e HOME=/tmp -e GOPATH=/tmp/go -e GOCACHE=/tmp/gocache -e GOFLAGS=-buildvcs=false \
 		-e GOPROXY=https://proxy.golang.org,direct -e GOTOOLCHAIN=auto -e GOWORK=off \
 		-e GOOS=linux -e CGO_ENABLED=0 \
-		golang:1.25 sh -c '\
+		golang:1.27 sh -c '\
 		go install github.com/google/go-licenses@latest && \
 		/tmp/go/bin/go-licenses save ./... --save_path=$(LICENSES_DIR)/licenses --ignore github.com/hpc-gridware --force && \
 		/tmp/go/bin/go-licenses csv  ./... --ignore github.com/hpc-gridware > $(LICENSES_DIR)/licenses.csv'

@@ -55,7 +55,17 @@ fi
 # -- salloc ---------------------------------------------------------------------
 res="$(gridware "timeout -s INT 180 salloc -N 1 hostname </dev/null 2>&1; echo rc=\$?")"
 assert_contains "$res" "rc=0" "salloc runs a command on a new allocation"
-assert_contains "$res" "ocs-" "salloc's command ran on a cluster host"
+# Any node of THIS cluster: the names are ocs-* only on the default container
+# cluster, not on a renamed one or a real cluster (BACKEND=ssh).
+ran_on=""
+for n in "${NODES[@]}"; do
+  case "$res" in *"$n"*) ran_on="$n" ;; esac
+done
+if [ -n "$ran_on" ]; then
+  pass "salloc's command ran on a cluster host"
+else
+  fail "salloc's command ran on a cluster host -- none of '${NODES[*]}' in: $(printf '%s' "$res" | tr '\n' '|')"
+fi
 
 res="$(gridware "timeout -s INT 180 salloc -N 2 --ntasks-per-node=1 srun -l hostname </dev/null 2>&1; echo rc=\$?")"
 assert_contains "$res" "rc=0" "srun inside salloc launches a step"

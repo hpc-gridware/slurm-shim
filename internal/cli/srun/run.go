@@ -393,7 +393,9 @@ func (s *supervisor) launch() int {
 	handles, ok := s.startSteppers(master, slave, srv, token, remote)
 	if !ok {
 		stopAccept()
-		<-acceptErr
+		// Only wait for the accept goroutine to end: the launch already
+		// failed, and its error is the cancellation requested just above.
+		<-acceptErr //nolint:errcheck
 		s.abortLaunch(srv, conns, handles)
 		if sig := s.launchInterrupted(); sig != 0 {
 			return 128 + int(sig)

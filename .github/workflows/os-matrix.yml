@@ -11,12 +11,12 @@ jobs:
   payload:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - run: GOOS=linux GOARCH=amd64 make tarball
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: tarball
           path: dist/slurm-shim_linux_amd64.tar.gz
@@ -29,7 +29,7 @@ jobs:
         image: ["rockylinux:8", "rockylinux:9", "ubuntu:22.04", "ubuntu:24.04"]
     container: ${{ matrix.image }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: tarball
       - name: install payload the way a site would (tarball unpacked in place)

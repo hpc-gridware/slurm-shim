@@ -13,7 +13,7 @@ Bug reports, compatibility reports and pull requests are all welcome.
 
 ## Development
 
-Requires Go 1.25 and `golangci-lint`.
+Requires Go 1.27 and `golangci-lint`.
 
 ```bash
 make build       # static binary in ./bin

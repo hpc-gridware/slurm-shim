@@ -17,15 +17,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ocs: ['9.0.10', '9.1.4', '9.1.5', '9.1.6']
+        ocs: ['9.0.10', '9.1.4', '9.1.5', '9.1.6', '9.1.7', '9.1.8']
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       OCS_VERSION: ${{ matrix.ocs }}
       READY_TIMEOUT: '600' # OCS installs from public packages on a cold runner
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
       # ubuntu-latest ships Docker Engine + Compose v2; the harness clones
@@ -42,7 +42,7 @@ jobs:
         run: make capture-fixtures
       - name: Upload captured fixtures
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ocs-${{ matrix.ocs }}-fixtures
           path: test/e2e/fixtures/
