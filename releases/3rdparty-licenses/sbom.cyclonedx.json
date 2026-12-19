@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5772d0ea-4026-4ce3-9a21-0fcd51aaf60c",
+  "serialNumber": "urn:uuid:7c3335a7-e174-4286-8095-11dc4ebacf92",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-12T14:04:43Z",
+    "timestamp": "2026-12-19T14:22:54Z",
     "tools": {
       "components": [
         {
@@ -14,13 +14,13 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.75.0"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
       "type": "application",
-      "bom-ref": "947df05d-09ad-4a4a-b0df-94dfa81ed33c",
+      "bom-ref": "58008245-bf4e-4798-8c8c-95e6615b8f1b",
       "name": ".",
       "properties": [
         {
@@ -33,7 +33,7 @@
   "components": [
     {
       "type": "application",
-      "bom-ref": "13d22c8e-a924-4f78-8682-c2f39befb60e",
+      "bom-ref": "2c56840a-c27e-4b0c-a0d7-f2a98a782676",
       "name": "go.mod",
       "properties": [
         {
@@ -48,18 +48,28 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-logr/logr@v1.4.3",
+      "bom-ref": "pkg:golang/github.com/go-logr/logr@v1.4.4",
       "name": "github.com/go-logr/logr",
-      "version": "v1.4.3",
-      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.3",
+      "version": "v1.4.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b46e3187dc8cb110808a874b553c72ae4cd267dfa8d0bd4a83ff9c3d571b3fff"
+        }
+      ],
+      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.4",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "github.com/go-logr/logr@v1.4.3"
+          "value": "github.com/go-logr/logr@v1.4.4"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:b46e3187dc8cb110808a874b553c72ae4cd267dfa8d0bd4a83ff9c3d571b3fff"
         }
       ]
     },
@@ -68,6 +78,12 @@
       "bom-ref": "pkg:golang/github.com/go-task/slim-sprig/v3@v3.0.0",
       "name": "github.com/go-task/slim-sprig/v3",
       "version": "v3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b14b37be4bd4ca60e904a8b7a87d584aa05093dfbd0fff0cda6375bc1e84c072"
+        }
+      ],
       "purl": "pkg:golang/github.com/go-task/slim-sprig/v3@v3.0.0",
       "properties": [
         {
@@ -77,23 +93,37 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:b14b37be4bd4ca60e904a8b7a87d584aa05093dfbd0fff0cda6375bc1e84c072"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/goccy/go-json@v0.10.4",
+      "bom-ref": "pkg:golang/github.com/goccy/go-json@v0.12.0",
       "name": "github.com/goccy/go-json",
-      "version": "v0.10.4",
-      "purl": "pkg:golang/github.com/goccy/go-json@v0.10.4",
+      "version": "v0.12.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a43fa85a8b808b3e32aeec1722dfe24fe94e31eca1af5693b71cda30ffd18152"
+        }
+      ],
+      "purl": "pkg:golang/github.com/goccy/go-json@v0.12.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "github.com/goccy/go-json@v0.10.4"
+          "value": "github.com/goccy/go-json@v0.12.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:a43fa85a8b808b3e32aeec1722dfe24fe94e31eca1af5693b71cda30ffd18152"
         }
       ]
     },
@@ -102,6 +132,12 @@
       "bom-ref": "pkg:golang/github.com/google/go-cmp@v0.7.0",
       "name": "github.com/google/go-cmp",
       "version": "v0.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c24f37f36113b2fe0961467022c9fa6296225a206c60b489893b320726d5b8df"
+        }
+      ],
       "purl": "pkg:golang/github.com/google/go-cmp@v0.7.0",
       "properties": [
         {
@@ -111,40 +147,64 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c24f37f36113b2fe0961467022c9fa6296225a206c60b489893b320726d5b8df"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/google/pprof@v0.0.0-20260402051712-545e8a4df936",
+      "bom-ref": "pkg:golang/github.com/google/pprof@v0.0.0-20261213200306-ca7c90aa472b",
       "name": "github.com/google/pprof",
-      "version": "v0.0.0-20260402051712-545e8a4df936",
-      "purl": "pkg:golang/github.com/google/pprof@v0.0.0-20260402051712-545e8a4df936",
+      "version": "v0.0.0-20261213200306-ca7c90aa472b",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1be6fdd154b59f271ae193c930db541cef5512e7bd6c5c74a5af740e2c23f007"
+        }
+      ],
+      "purl": "pkg:golang/github.com/google/pprof@v0.0.0-20261213200306-ca7c90aa472b",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "github.com/google/pprof@v0.0.0-20260402051712-545e8a4df936"
+          "value": "github.com/google/pprof@v0.0.0-20261213200306-ca7c90aa472b"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:1be6fdd154b59f271ae193c930db541cef5512e7bd6c5c74a5af740e2c23f007"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20260914070040-16f761972bbd",
+      "bom-ref": "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20261218082011-eba50ecd6449",
       "name": "github.com/hpc-gridware/go-clusterscheduler",
-      "version": "v0.0.0-20260914070040-16f761972bbd",
-      "purl": "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20260914070040-16f761972bbd",
+      "version": "v0.0.0-20261218082011-eba50ecd6449",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f44baadabe37105e63157d617f8b525f2d3eda5b14b5f25e2661eb5f7d09a1f"
+        }
+      ],
+      "purl": "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20261218082011-eba50ecd6449",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20260914070040-16f761972bbd"
+          "value": "github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20261218082011-eba50ecd6449"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:8f44baadabe37105e63157d617f8b525f2d3eda5b14b5f25e2661eb5f7d09a1f"
         }
       ]
     },
@@ -166,120 +226,298 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/onsi/ginkgo/v2@v2.23.3",
+      "bom-ref": "pkg:golang/github.com/masterminds/semver/v3@v3.5.0",
+      "name": "github.com/Masterminds/semver/v3",
+      "version": "v3.5.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91071e6097dbba919f64e299420d24a2ed038002a1cc38363593c0c19ff638e1"
+        }
+      ],
+      "purl": "pkg:golang/github.com/masterminds/semver/v3@v3.5.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/Masterminds/semver/v3@v3.5.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:91071e6097dbba919f64e299420d24a2ed038002a1cc38363593c0c19ff638e1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/onsi/ginkgo/v2@v2.39.0",
       "name": "github.com/onsi/ginkgo/v2",
-      "version": "v2.23.3",
-      "purl": "pkg:golang/github.com/onsi/ginkgo/v2@v2.23.3",
+      "version": "v2.39.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "648d75a848a29f112921bc17ea2213d198f7e8fdac37f19aa5edd4bca9d2fc5e"
+        }
+      ],
+      "purl": "pkg:golang/github.com/onsi/ginkgo/v2@v2.39.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "github.com/onsi/ginkgo/v2@v2.23.3"
+          "value": "github.com/onsi/ginkgo/v2@v2.39.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:648d75a848a29f112921bc17ea2213d198f7e8fdac37f19aa5edd4bca9d2fc5e"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/onsi/gomega@v1.37.0",
+      "bom-ref": "pkg:golang/github.com/onsi/gomega@v1.47.0",
       "name": "github.com/onsi/gomega",
-      "version": "v1.37.0",
-      "purl": "pkg:golang/github.com/onsi/gomega@v1.37.0",
+      "version": "v1.47.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2136eefa4e8fb67020e390d69c2d5aadb6abfa1a29580862f927871ae824a41e"
+        }
+      ],
+      "purl": "pkg:golang/github.com/onsi/gomega@v1.47.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "github.com/onsi/gomega@v1.37.0"
+          "value": "github.com/onsi/gomega@v1.47.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:2136eefa4e8fb67020e390d69c2d5aadb6abfa1a29580862f927871ae824a41e"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+      "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.1.0",
       "name": "github.com/spf13/pflag",
-      "version": "v1.0.10",
-      "purl": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+      "version": "v1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e96e8c6d552b9cc6fc3c486392ac2c54b63baf2bb345f14717899077b2fde1a8"
+        }
+      ],
+      "purl": "pkg:golang/github.com/spf13/pflag@v1.1.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "github.com/spf13/pflag@v1.0.10"
+          "value": "github.com/spf13/pflag@v1.1.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:e96e8c6d552b9cc6fc3c486392ac2c54b63baf2bb345f14717899077b2fde1a8"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/net@v0.56.0",
+      "bom-ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.6",
+      "name": "go.yaml.in/yaml/v3",
+      "version": "v3.0.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cdc0dfbe35c4a93426a639e25012dcf75c5824c07673840e171105fcb0847243"
+        }
+      ],
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@v3.0.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "go.yaml.in/yaml/v3@v3.0.6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:cdc0dfbe35c4a93426a639e25012dcf75c5824c07673840e171105fcb0847243"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/mod@v0.44.0",
+      "name": "golang.org/x/mod",
+      "version": "v0.44.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "860d1f0c167cf16557e2ac9b594b248676422a55bf413f85b02e912f46bc0e14"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/mod@v0.44.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/mod@v0.44.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:860d1f0c167cf16557e2ac9b594b248676422a55bf413f85b02e912f46bc0e14"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/net@v0.65.0",
       "name": "golang.org/x/net",
-      "version": "v0.56.0",
-      "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+      "version": "v0.65.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36264af795325a93d221e655b25e47db3f9af2a2246dd82a5b4164940d81a66c"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/net@v0.65.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "golang.org/x/net@v0.56.0"
+          "value": "golang.org/x/net@v0.65.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:36264af795325a93d221e655b25e47db3f9af2a2246dd82a5b4164940d81a66c"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sys@v0.47.0",
+      "bom-ref": "pkg:golang/golang.org/x/sync@v0.25.0",
+      "name": "golang.org/x/sync",
+      "version": "v0.25.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7499e27ebd27315f3f4819c1bdda387921869eb7373b8145c7a22abed2dc991b"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sync@v0.25.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/sync@v0.25.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:7499e27ebd27315f3f4819c1bdda387921869eb7373b8145c7a22abed2dc991b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.51.0",
       "name": "golang.org/x/sys",
-      "version": "v0.47.0",
-      "purl": "pkg:golang/golang.org/x/sys@v0.47.0",
+      "version": "v0.51.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a241b239488b0f2ba8a3bc76c425371c1df569bb535e50ece4d88d288e453fb"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sys@v0.51.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "golang.org/x/sys@v0.47.0"
+          "value": "golang.org/x/sys@v0.51.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:1a241b239488b0f2ba8a3bc76c425371c1df569bb535e50ece4d88d288e453fb"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/text@v0.38.0",
+      "bom-ref": "pkg:golang/golang.org/x/text@v0.45.0",
       "name": "golang.org/x/text",
-      "version": "v0.38.0",
-      "purl": "pkg:golang/golang.org/x/text@v0.38.0",
+      "version": "v0.45.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72577b6d5065465e74cb73f4c64f2c247c30246ad5f70d4d976741255f521efb"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/text@v0.45.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "golang.org/x/text@v0.38.0"
+          "value": "golang.org/x/text@v0.45.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:72577b6d5065465e74cb73f4c64f2c247c30246ad5f70d4d976741255f521efb"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/tools@v0.45.0",
+      "bom-ref": "pkg:golang/golang.org/x/tools@v0.54.0",
       "name": "golang.org/x/tools",
-      "version": "v0.45.0",
-      "purl": "pkg:golang/golang.org/x/tools@v0.45.0",
+      "version": "v0.54.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b53f8e673439ec1de5ceef2a2443fb5aec3d1043653c61c9a7faf9c109362586"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/tools@v0.54.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "golang.org/x/tools@v0.45.0"
+          "value": "golang.org/x/tools@v0.54.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:b53f8e673439ec1de5ceef2a2443fb5aec3d1043653c61c9a7faf9c109362586"
         }
       ]
     },
@@ -288,6 +526,12 @@
       "bom-ref": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
       "name": "gopkg.in/yaml.v3",
       "version": "v3.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f1566fc6cc0cc45aa2c7baf72d23dd4a4bd8613669963a85aed174d8252ec20"
+        }
+      ],
       "purl": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
       "properties": [
         {
@@ -297,25 +541,29 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:7f1566fc6cc0cc45aa2c7baf72d23dd4a4bd8613669963a85aed174d8252ec20"
         }
       ]
     }
   ],
   "dependencies": [
     {
-      "ref": "13d22c8e-a924-4f78-8682-c2f39befb60e",
+      "ref": "2c56840a-c27e-4b0c-a0d7-f2a98a782676",
       "dependsOn": [
         "pkg:golang/github.com/hpc-gridware/slurm-shim"
       ]
     },
     {
-      "ref": "947df05d-09ad-4a4a-b0df-94dfa81ed33c",
+      "ref": "58008245-bf4e-4798-8c8c-95e6615b8f1b",
       "dependsOn": [
-        "13d22c8e-a924-4f78-8682-c2f39befb60e"
+        "2c56840a-c27e-4b0c-a0d7-f2a98a782676"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/go-logr/logr@v1.4.3",
+      "ref": "pkg:golang/github.com/go-logr/logr@v1.4.4",
       "dependsOn": []
     },
     {
@@ -323,7 +571,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/goccy/go-json@v0.10.4",
+      "ref": "pkg:golang/github.com/goccy/go-json@v0.12.0",
       "dependsOn": []
     },
     {
@@ -331,58 +579,78 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/google/pprof@v0.0.0-20260402051712-545e8a4df936",
+      "ref": "pkg:golang/github.com/google/pprof@v0.0.0-20261213200306-ca7c90aa472b",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20260914070040-16f761972bbd",
+      "ref": "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20261218082011-eba50ecd6449",
       "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/hpc-gridware/slurm-shim",
       "dependsOn": [
-        "pkg:golang/github.com/go-logr/logr@v1.4.3",
+        "pkg:golang/github.com/go-logr/logr@v1.4.4",
         "pkg:golang/github.com/go-task/slim-sprig/v3@v3.0.0",
-        "pkg:golang/github.com/goccy/go-json@v0.10.4",
+        "pkg:golang/github.com/goccy/go-json@v0.12.0",
         "pkg:golang/github.com/google/go-cmp@v0.7.0",
-        "pkg:golang/github.com/google/pprof@v0.0.0-20260402051712-545e8a4df936",
-        "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20260914070040-16f761972bbd",
-        "pkg:golang/github.com/onsi/ginkgo/v2@v2.23.3",
-        "pkg:golang/github.com/onsi/gomega@v1.37.0",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10",
-        "pkg:golang/golang.org/x/net@v0.56.0",
-        "pkg:golang/golang.org/x/sys@v0.47.0",
-        "pkg:golang/golang.org/x/text@v0.38.0",
-        "pkg:golang/golang.org/x/tools@v0.45.0",
+        "pkg:golang/github.com/google/pprof@v0.0.0-20261213200306-ca7c90aa472b",
+        "pkg:golang/github.com/hpc-gridware/go-clusterscheduler@v0.0.0-20261218082011-eba50ecd6449",
+        "pkg:golang/github.com/masterminds/semver/v3@v3.5.0",
+        "pkg:golang/github.com/onsi/ginkgo/v2@v2.39.0",
+        "pkg:golang/github.com/onsi/gomega@v1.47.0",
+        "pkg:golang/github.com/spf13/pflag@v1.1.0",
+        "pkg:golang/go.yaml.in/yaml/v3@v3.0.6",
+        "pkg:golang/golang.org/x/mod@v0.44.0",
+        "pkg:golang/golang.org/x/net@v0.65.0",
+        "pkg:golang/golang.org/x/sync@v0.25.0",
+        "pkg:golang/golang.org/x/sys@v0.51.0",
+        "pkg:golang/golang.org/x/text@v0.45.0",
+        "pkg:golang/golang.org/x/tools@v0.54.0",
         "pkg:golang/gopkg.in/yaml.v3@v3.0.1"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/onsi/ginkgo/v2@v2.23.3",
+      "ref": "pkg:golang/github.com/masterminds/semver/v3@v3.5.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/onsi/gomega@v1.37.0",
+      "ref": "pkg:golang/github.com/onsi/ginkgo/v2@v2.39.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+      "ref": "pkg:golang/github.com/onsi/gomega@v1.47.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+      "ref": "pkg:golang/github.com/spf13/pflag@v1.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/sys@v0.47.0",
+      "ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/text@v0.38.0",
+      "ref": "pkg:golang/golang.org/x/mod@v0.44.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/tools@v0.45.0",
+      "ref": "pkg:golang/golang.org/x/net@v0.65.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sync@v0.25.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sys@v0.51.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/text@v0.45.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/tools@v0.54.0",
       "dependsOn": []
     },
     {
