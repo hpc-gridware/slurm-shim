@@ -1,6 +1,6 @@
 module github.com/hpc-gridware/slurm-shim
 
-go 1.26.7
+go 1.26.12
 
 toolchain go1.27.5
 
