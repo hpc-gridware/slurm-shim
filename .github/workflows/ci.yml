@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly vulnerability scan: new advisories land without any change here.
+  # Only the govulncheck job runs on this trigger.
+  schedule:
+    - cron: '0 5 * * 1' # Mondays, 05:00 UTC
 
 permissions:
   contents: read
@@ -13,6 +17,7 @@ jobs:
   # paths (affinity, Pdeathsig); macOS is the primary development platform and
   # must stay green via the no-op fallbacks.
   build-test:
+    if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
@@ -31,6 +36,7 @@ jobs:
           SLURM_SHIM_REQUIRE_CPU_SPECS: ${{ runner.os == 'Linux' && '1' || '' }}
 
   lint:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -51,6 +57,7 @@ jobs:
   # gate (make trace) runs locally only, since tools/ and docs/specs/ are not
   # published.
   gates:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -58,3 +65,17 @@ jobs:
         with:
           go-version: stable
       - run: make tidy-check
+
+  # Known vulnerabilities in the module's dependencies and in the standard
+  # library of the Go release that builds it. `stable` matches release.yml, so
+  # the scan judges the stdlib the published binaries are built with.
+  # govulncheck reports only vulnerable code that is actually reachable.
+  govulncheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+      - run: govulncheck ./...
