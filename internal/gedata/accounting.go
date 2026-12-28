@@ -66,8 +66,12 @@ type AccountingRecord struct {
 	Start      time.Time
 	End        time.Time
 	Elapsed    time.Duration
-	MaxRSS     float64 // bytes
-	TotalCPU   time.Duration
+	// WallClock is the run time as the execd counted it for its limits, to the
+	// millisecond; zero when the record has none. It starts when the execd
+	// launches the job, a moment before Start, so it can exceed Elapsed.
+	WallClock time.Duration
+	MaxRSS    float64 // bytes
+	TotalCPU  time.Duration
 	// GrantedPE is the parallel environment the job ran in, "" for none.
 	GrantedPE string
 	// SubmitCmdLine is the qsub command line as recorded. qacct prints neither
@@ -151,6 +155,7 @@ func JobAccounting(ctx context.Context, runner Runner, q AcctQuery) ([]Accountin
 			Submit:     geTime(d.SubmitTime),
 			Start:      geTime(d.StartTime),
 			End:        geTime(d.EndTime),
+			WallClock:  time.Duration(d.JobUsage.Usage.WallClock * float64(time.Second)),
 			MaxRSS:     d.JobUsage.Usage.MaxRSS,
 			TotalCPU:   time.Duration((d.JobUsage.RUsage.RuUtime + d.JobUsage.RUsage.RuStime) * float64(time.Second)),
 			GrantedPE:  grantedPE(d.GrantedPE),

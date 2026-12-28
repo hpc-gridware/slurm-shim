@@ -392,6 +392,29 @@ var _ = Describe("sacct request columns and TIMEOUT (live OCS 9.1.6 records)", f
 			"1382|COMPLETED|0:0|2|||"),
 	)
 
+	// From OCS 9.1.8 on the execd fixes the deadline when it launches the job,
+	// so a job killed at its limit can carry an ru_wallclock one second short
+	// of it; its wallclock still reaches the limit (CS-3729). The records are
+	// from a live 9.1.8 cluster: job 9 was killed at h_rt=10 with ru_wallclock
+	// 9 and wallclock 10.040, job 12 was removed by qdel 8.6s into its h_rt=10.
+	Describe("a job that ended within a moment of its limit (live OCS 9.1.8 records)", func() {
+		state := func(acct, id string) []string {
+			r := runner(emptyQstat, map[string]string{id: acct})
+			_, lines := runSacct(r, "-o", "JobID,State,Elapsed,Timelimit", "-P", "-n", "-X", "-j", id)
+			return lines
+		}
+
+		It("is TIMEOUT when killed at the limit with ru_wallclock one second short", func() {
+			Expect(state(fixture("qacct_9_hrt_timeout_under_limit.txt"), "9")).
+				To(Equal([]string{"9|TIMEOUT|00:00:09|00:00:10"}))
+		})
+
+		It("stays CANCELLED for a qdel just before the limit", func() {
+			Expect(state(fixture("qacct_12_qdel_near_limit.txt"), "12")).
+				To(Equal([]string{"12|CANCELLED|00:00:08|00:00:10"}))
+		})
+	})
+
 	// At its limit a parallel job is either killed (failed=100) or, when its
 	// tasks die first, leaves by itself with the script's exit status and
 	// failed=0. Which one is a race (CS-3087); both ran into the limit.

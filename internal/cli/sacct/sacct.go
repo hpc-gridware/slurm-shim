@@ -894,7 +894,14 @@ func acctRow(rec gedata.AccountingRecord, memComplex string) row {
 // finishedState refines what GE recorded into SLURM's TIMEOUT for a job that
 // ran into its wall-clock limit. GE has no accounting code for that, so it is
 // read from the run time: a run that lasted as long as the requested h_rt was
-// ended by it. Two records look like this, both verified on OCS 9.1.6.
+// ended by it.
+//
+// The run time is the larger of the two the record carries. The execd counts
+// `wallclock` from the moment it launches the job and kills the job once that
+// reaches h_rt, so a job killed at its limit has a wallclock of at least h_rt.
+// ru_wallclock starts a moment later and is cut to whole seconds: from OCS
+// 9.1.8 on a job killed at h_rt=10 can carry ru_wallclock 9 (CS-3729). Before
+// 9.1.8 the deadline was set up to a second late and both reached the limit.
 //
 // A job killed at the limit is recorded failed=100, exit_status=137 -- exactly
 // what a qdel leaves -- and a qdel can only land before the limit.
@@ -906,7 +913,7 @@ func acctRow(rec gedata.AccountingRecord, memComplex string) row {
 // killed before the script's own limit has passed. A serial job has no tasks
 // and stays FAILED.
 func finishedState(rec gedata.AccountingRecord, req jobRequest) string {
-	if !req.hasTimeLimit || req.timeLimit <= 0 || rec.Elapsed < req.timeLimit {
+	if !req.hasTimeLimit || req.timeLimit <= 0 || max(rec.Elapsed, rec.WallClock) < req.timeLimit {
 		return rec.State
 	}
 	killed := rec.State == "CANCELLED"

@@ -1,0 +1,49 @@
+==============================================================
+qname                              all.q               
+hostname                           ds-master           
+group                              gridware            
+owner                              gridware            
+project                            NONE                
+department                         defaultdepartment   
+jobname                            e2eto               
+jobnumber                          9                   
+taskid                             undefined
+pe_taskid                          NONE
+arid                               undefined
+account                            sge                 
+priority                           0                   
+qsub_time                          2026-12-28 07:55:56.929870
+submit_cmd_line                    qsub -terse -q all.q -pe make 2 -par 1 -w e -N e2eto -o /dev/null -j y -cwd -V -l h_rt=10 /tmp/slurm-shim-sbatch-2963001192/wrap.sh
+start_time                         2026-12-28 07:55:57.990424
+end_time                           2026-12-28 07:56:07.982915
+granted_pe                         make                
+slots                              2                   
+failed                             100 : assumedly after job
+exit_status                        137                 
+deleted_by                         execd@ds-master     
+ru_wallclock                       9            
+ru_utime                           0.011        
+ru_stime                           0.008        
+ru_maxrss                          13152               
+ru_ixrss                           0                   
+ru_ismrss                          0                   
+ru_idrss                           0                   
+ru_isrss                           0                   
+ru_minflt                          3874                
+ru_majflt                          0                   
+ru_nswap                           0                   
+ru_inblock                         16                  
+ru_oublock                         72                  
+ru_msgsnd                          0                   
+ru_msgrcv                          0                   
+ru_nsignals                        0                   
+ru_nvcsw                           107                 
+ru_nivcsw                          17                  
+wallclock                          10.040       
+cpu                                0.072        
+mem                                0.003             
+io                                 0.000             
+ioops                              855          
+iow                                0.000             
+maxvmem                            4035735552        
+maxrss                             49340416          

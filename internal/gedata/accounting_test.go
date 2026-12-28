@@ -139,6 +139,15 @@ var _ = Describe("JobAccounting", func() {
 		Expect(get(out)[0].Elapsed).To(Equal(7 * time.Second))
 	})
 
+	It("keeps the execd's own wallclock, which can exceed ru_wallclock", func() {
+		// A live 9.1.8 record of a job killed at h_rt=10.
+		out := qacctSep + "\njobnumber 9\ntaskid undefined\n" +
+			"ru_wallclock 9\nwallclock 10.040\nfailed 100\nexit_status 137\n"
+		rec := get(out)[0]
+		Expect(rec.Elapsed).To(Equal(9 * time.Second))
+		Expect(rec.WallClock).To(Equal(10040 * time.Millisecond))
+	})
+
 	It("survives a DST transition without inventing an extra hour", func() {
 		// Europe/Berlin spring-forward: the labels are two hours apart, the job
 		// ran one. Subtracting the printed stamps would report 02:00:00.

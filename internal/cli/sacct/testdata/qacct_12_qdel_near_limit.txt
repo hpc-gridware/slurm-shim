@@ -1,0 +1,49 @@
+==============================================================
+qname                              all.q               
+hostname                           ds-master           
+group                              gridware            
+owner                              gridware            
+project                            NONE                
+department                         defaultdepartment   
+jobname                            sx-qdel             
+jobnumber                          12                  
+taskid                             undefined
+pe_taskid                          NONE
+arid                               undefined
+account                            sge                 
+priority                           0                   
+qsub_time                          2026-12-28 07:57:14.052644
+submit_cmd_line                    qsub -terse -o /dev/null -j y -b y -N sx-qdel -l h_rt=10 sleep 60
+start_time                         2026-12-28 07:57:14.058971
+end_time                           2026-12-28 07:57:22.690173
+granted_pe                         NONE                
+slots                              1                   
+failed                             100 : assumedly after job
+exit_status                        137                 
+deleted_by                         gridware@ds-master  
+ru_wallclock                       8            
+ru_utime                           0.001        
+ru_stime                           0.002        
+ru_maxrss                          4552                
+ru_ixrss                           0                   
+ru_ismrss                          0                   
+ru_idrss                           0                   
+ru_isrss                           0                   
+ru_minflt                          1033                
+ru_majflt                          2                   
+ru_nswap                           0                   
+ru_inblock                         824                 
+ru_oublock                         8                   
+ru_msgsnd                          0                   
+ru_msgrcv                          0                   
+ru_nsignals                        0                   
+ru_nvcsw                           13                  
+ru_nivcsw                          5                   
+wallclock                          8.635        
+cpu                                0.003        
+mem                                0.000             
+io                                 0.000             
+ioops                              86           
+iow                                0.000             
+maxvmem                            2342912           
+maxrss                             1302528           
