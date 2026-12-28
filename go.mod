@@ -6,8 +6,8 @@ toolchain go1.27.5
 
 require (
 	github.com/hpc-gridware/go-clusterscheduler v0.0.0-20261218082011-eba50ecd6449
-	github.com/onsi/ginkgo/v2 v2.39.0
-	github.com/onsi/gomega v1.47.0
+	github.com/onsi/ginkgo/v2 v2.39.1
+	github.com/onsi/gomega v1.47.1
 	github.com/spf13/pflag v1.1.0
 	golang.org/x/sys v0.51.0
 	gopkg.in/yaml.v3 v3.0.1
